@@ -1,0 +1,12 @@
+{
+  "name": "hypothesis-debugging",
+  "description": "Hypothesis-driven debugging protocol: reproduce, isolate, hypothesize, test, fix, document. Find the root cause, not a workaround.",
+  "author": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "homepage": "https://github.com/HermeticOrmus/hypothesis-debugging-skills",
+  "repository": "https://github.com/HermeticOrmus/hypothesis-debugging-skills",
+  "license": "MIT",
+  "keywords": ["debugging", "root-cause", "skills"]
+}

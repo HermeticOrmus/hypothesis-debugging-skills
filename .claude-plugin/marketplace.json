@@ -1,0 +1,15 @@
+{
+  "name": "hypothesis-debugging-skills",
+  "description": "The hypothesis-debugging skill for Claude Code, as one plugin.",
+  "owner": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "plugins": [
+    {
+      "name": "hypothesis-debugging",
+      "source": "./",
+      "description": "Hypothesis-driven debugging protocol: reproduce, isolate, hypothesize, test, fix, document. Find the root cause, not a workaround."
+    }
+  ]
+}

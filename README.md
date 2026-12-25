@@ -17,6 +17,8 @@
 
 ---
 
+Install in one line: `claude plugin install hypothesis-debugging --marketplace HermeticOrmus/hypothesis-debugging-skills`. Other ways are in [Install](#install).
+
 This is the companion to [vibe-engineer-skills](https://github.com/HermeticOrmus/vibe-engineer-skills). That repo states the principle: hypothesis before help. This repo is the procedure that enacts it when you actually sit down to debug.
 
 ## The problem
@@ -49,6 +51,51 @@ The load-bearing step is Phase 3. The ranked hypothesis table is what turns an A
 
 ## Install
 
+### One line, in Claude Code
+
+```bash
+claude plugin install hypothesis-debugging --marketplace HermeticOrmus/hypothesis-debugging-skills
+```
+
+This adds this repo as a plugin marketplace and installs its one plugin, `hypothesis-debugging`, which carries the skill in [`skills/hypothesis-debugging/`](skills/hypothesis-debugging/). Tested with Claude Code 2.1.358. If your version does not know `--marketplace`, use two steps:
+
+```bash
+claude plugin marketplace add HermeticOrmus/hypothesis-debugging-skills
+claude plugin install hypothesis-debugging@hypothesis-debugging-skills
+```
+
+Check what was installed:
+
+```bash
+claude plugin details hypothesis-debugging
+```
+
+The component inventory reads `Skills (1)  hypothesis-debugging`.
+
+### One line, in other agents
+
+The [`skills`](https://skills.sh/docs) CLI copies the skill into the current project for the agents it knows. Tested with version 1.12.2.
+
+```bash
+npx skills add HermeticOrmus/hypothesis-debugging-skills
+```
+
+To see the skill without installing it:
+
+```bash
+npx skills add HermeticOrmus/hypothesis-debugging-skills --list
+```
+
+### By hand
+
+The fallback when you want no tool in between. Copy the skill folder into your personal skills directory:
+
+```bash
+git clone https://github.com/HermeticOrmus/hypothesis-debugging-skills
+mkdir -p ~/.claude/skills
+cp -r hypothesis-debugging-skills/skills/hypothesis-debugging ~/.claude/skills/
+```
+
 ### As a project CLAUDE.md
 
 Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks it up automatically. Merge with existing project instructions if any.
@@ -57,15 +104,12 @@ Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks 
 curl -o CLAUDE.md https://raw.githubusercontent.com/HermeticOrmus/hypothesis-debugging-skills/main/CLAUDE.md
 ```
 
-### As a Claude Code skill
-
-The same content is packaged as a skill under [`skills/hypothesis-debugging/`](skills/hypothesis-debugging/) for `~/.claude/skills/`. See the `SKILL.md` inside for installation.
-
 ### As a `/debug` slash command
 
 Save the protocol as a slash command so you can invoke it on demand with the symptom as an argument.
 
 ```bash
+mkdir -p ~/.claude/commands
 curl -o ~/.claude/commands/debug.md https://raw.githubusercontent.com/HermeticOrmus/hypothesis-debugging-skills/main/CLAUDE.md
 ```
 
